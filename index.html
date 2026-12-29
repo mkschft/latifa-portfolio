@@ -9,14 +9,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --paper: #F4EFE7;
-    --paper-2: #EDE6DA;
-    --paper-3: #E4DACB;
-    --ink: #1C1916;
-    --ink-soft: #5A534B;
-    --line: #D8CEBE;
-    --accent: #2F5249;
-    --accent-soft: #6E8A7F;
+    --paper: #F8F7F9;
+    --paper-2: #bdede0;
+    --paper-3: #bbdbd1;
+    --ink: #1A1F3C;
+    --ink-soft: #4A5270;
+    --line: #b6b8d6;
+    --accent: #7e78d2;
+    --accent-soft: #b6b8d6;
+    --aqua: #bdede0;
+    --frozen: #bbdbd1;
+    --periwinkle: #b6b8d6;
+    --soft-periwinkle: #7e78d2;
     --maxw: 1080px;
     --ease: cubic-bezier(.22,.61,.36,1);
   }
@@ -41,7 +45,7 @@
   nav {
     position: sticky; top: 0; z-index: 50;
     backdrop-filter: blur(8px);
-    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    background: color-mix(in srgb, #F8F7F9 88%, transparent);
     border-bottom: 1px solid transparent; transition: border-color .3s var(--ease);
   }
   nav.scrolled { border-color: var(--line); }
@@ -86,22 +90,111 @@
   .view.active { display: block; }
 
   /* ---------- hero ---------- */
-  header.hero { position: relative; padding: 120px 0 110px; overflow: hidden; }
-  .planes { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-  .plane { position: absolute; border: 1px solid var(--line); border-radius: 18px;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--paper-2) 70%, transparent), transparent); will-change: transform; }
-  .plane.p1 { width: 420px; height: 300px; right: -60px; top: 60px; transform: rotate(-6deg); }
-  .plane.p2 { width: 320px; height: 230px; right: 40px; top: 150px; transform: rotate(4deg); background: linear-gradient(135deg, color-mix(in srgb, var(--paper-3) 60%, transparent), transparent); }
-  .plane.p3 { width: 200px; height: 150px; right: 160px; top: 250px; border-color: var(--accent-soft); }
+  header.hero {
+    position: relative;
+    padding: 120px 0 120px;
+    overflow: hidden;
+    background: #F8F7F9;
+  }
 
-  .hero-inner { position: relative; z-index: 1; max-width: 760px; }
-  .hero h1 { font-family: "Fraunces", serif; font-weight: 400; font-size: clamp(42px, 7vw, 78px); line-height: 1.04; letter-spacing: -.02em; margin: 22px 0 0; }
-  .hero h1 em { font-style: italic; color: var(--accent); }
-  .hero .lede { margin-top: 28px; font-size: clamp(17px, 2.1vw, 20px); color: var(--ink-soft); max-width: 560px; }
+  /* animated aura blob — GPU only, zero repaint */
+  .hero-aura {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .hero-aura-1 {
+    width: 620px; height: 540px;
+    top: -100px; right: -40px;
+    background: radial-gradient(circle, #B36A5E 0%, transparent 65%);
+    opacity: 0.28;
+    filter: blur(60px);
+    animation: aura-drift 18s ease-in-out infinite alternate;
+  }
+  .hero-aura-2 {
+    width: 460px; height: 420px;
+    bottom: -60px; left: -60px;
+    background: radial-gradient(circle, #7e78d2 0%, transparent 65%);
+    opacity: 0.2;
+    filter: blur(70px);
+    animation: aura-drift-rev 22s ease-in-out infinite alternate;
+  }
+
+  @keyframes aura-drift {
+    from { transform: translate(0px, 0px); }
+    to   { transform: translate(-90px, 40px); }
+  }
+  @keyframes aura-drift-rev {
+    from { transform: translate(0px, 0px); }
+    to   { transform: translate(70px, -30px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-aura { animation: none; }
+  }
+
+  /* ---------- section ambient auras (static, zero animation cost) ---------- */
+  #work, #about, #gallery, #contact { position: relative; overflow: hidden; }
+
+  #work::before {
+    content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+    width: 540px; height: 440px; top: -80px; right: -100px;
+    background: radial-gradient(circle, #B36A5E 0%, transparent 65%);
+    opacity: 0.18; filter: blur(70px);
+  }
+  #about::after {
+    content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+    width: 480px; height: 480px; bottom: -120px; left: -80px;
+    background: radial-gradient(circle, #7e78d2 0%, transparent 65%);
+    opacity: 0.18; filter: blur(70px);
+  }
+  #gallery::before {
+    content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+    width: 500px; height: 380px; top: 50%; right: -60px; transform: translateY(-50%);
+    background: radial-gradient(circle, #bdede0 0%, transparent 60%);
+    opacity: 0.8; filter: blur(50px);
+  }
+  #contact::before {
+    content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+    width: 460px; height: 460px; top: -100px; left: 35%;
+    background: radial-gradient(circle, #B36A5E 0%, transparent 65%);
+    opacity: 0.16; filter: blur(80px);
+  }
+
+  .hero-inner { position: relative; z-index: 1; display: flex; align-items: center; gap: 60px; max-width: 1080px; }
+  .hero-text { flex: 1; }
+  .hero h1 { font-family: "Fraunces", serif; font-weight: 400; font-size: clamp(42px, 7vw, 78px); line-height: 1.04; letter-spacing: -.02em; margin: 22px 0 0; color: var(--ink); }
+  .hero h1 em { font-style: italic; color: #B36A5E; }
+  .hero .lede { margin-top: 28px; font-size: clamp(17px, 2.1vw, 20px); color: var(--ink-soft); max-width: 520px; }
+  .hero .eyebrow { color: var(--accent); }
+  .hero .eyebrow::before { background: var(--accent); }
   .hero-actions { margin-top: 38px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero .btn-primary { background: #B36A5E; color: #fff; font-weight: 600; box-shadow: 0 6px 28px -4px rgba(179,106,94,.35); }
+  .hero .btn-primary:hover { background: #9e5c51; transform: translateY(-2px); box-shadow: 0 10px 36px -4px rgba(179,106,94,.4); }
+  .hero .btn-ghost { color: var(--ink); border-color: rgba(26,31,60,.18); }
+  .hero .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+  .hero-photo-wrap { flex-shrink: 0; position: relative; z-index: 1; }
+  .hero-photo {
+    width: clamp(220px, 26vw, 340px);
+    height: clamp(220px, 26vw, 340px);
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 3px solid rgba(255,255,255,.6);
+    box-shadow: 0 8px 40px -8px rgba(80,70,180,.3), 0 0 0 8px rgba(255,255,255,.18);
+    display: block;
+  }
+  @media (max-width: 680px) {
+    .hero-inner { flex-direction: column-reverse; gap: 32px; }
+    .hero-photo { width: 180px; height: 180px; }
+  }
 
   /* ---------- sections ---------- */
   section { padding: 92px 0; }
+  #work, #about, #gallery, #contact { background: #F8F7F9; }
+  .view[data-view="work"], .view[data-view="portfolio"],
+  .view[data-view="cv"], .view[data-view="contact"] { background: #F8F7F9; }
   .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 48px; flex-wrap: wrap; }
   .sec-head h2 { font-family: "Fraunces", serif; font-weight: 400; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.02em; margin: 10px 0 0; }
   .sec-count { font-family: "Spline Sans Mono", monospace; font-size: 13px; color: var(--ink-soft); }
@@ -148,19 +241,28 @@
   .gallery-grid img { width: 100%; height: 100%; object-fit: cover; }
   .gallery-grid .ph { font-family: "Spline Sans Mono", monospace; font-size: 10.5px; color: var(--ink-soft); }
   .project {
-    display: grid; grid-template-columns: 1.1fr 1fr; border: 1px solid var(--line);
-    border-radius: 20px; overflow: hidden; background: var(--paper-2);
-    transition: transform .4s var(--ease), box-shadow .4s var(--ease); transform-style: preserve-3d;
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 24px; overflow: hidden;
+    background: rgba(255,255,255,.28);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 4px 24px -8px rgba(126,120,210,.12), inset 0 1px 0 rgba(255,255,255,.7);
+    transition: transform .4s var(--ease), box-shadow .4s var(--ease);
   }
-  .project:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -28px rgba(28,25,22,.35); }
+  .project:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px -16px rgba(126,120,210,.22), inset 0 1px 0 rgba(255,255,255,.8);
+  }
   .project-visual { min-height: 280px; position: relative; overflow: hidden;
-    background: linear-gradient(150deg, var(--paper-3), var(--paper-2)); display: flex; align-items: center; justify-content: center; }
+    background: linear-gradient(150deg, rgba(189,237,224,.35), rgba(182,184,214,.3));
+    display: flex; align-items: center; justify-content: center; }
   .visual-motif { position: absolute; inset: 0; opacity: .9; }
-  .visual-motif div { position: absolute; border: 1.5px solid var(--accent-soft); border-radius: 14px; }
+  .visual-motif div { position: absolute; border: 1.5px solid rgba(126,120,210,.35); border-radius: 14px; }
   .m-a { width: 56%; height: 56%; left: 14%; top: 18%; transform: rotate(-8deg); }
-  .m-b { width: 40%; height: 40%; left: 34%; top: 34%; transform: rotate(6deg); border-color: var(--accent); opacity:.7; }
-  .visual-tag { position: relative; z-index: 2; font-family: "Spline Sans Mono", monospace; font-size: 12px; color: var(--ink-soft); background: var(--paper); padding: 6px 12px; border-radius: 100px; border: 1px solid var(--line); }
-  .project-body { padding: 36px 36px 38px; }
+  .m-b { width: 40%; height: 40%; left: 34%; top: 34%; transform: rotate(6deg); border-color: rgba(126,120,210,.55); opacity:.7; }
+  .visual-tag { position: relative; z-index: 2; font-family: "Spline Sans Mono", monospace; font-size: 12px; color: var(--ink-soft); background: rgba(255,255,255,.55); backdrop-filter: blur(8px); padding: 6px 12px; border-radius: 100px; border: 1px solid rgba(255,255,255,.7); }
+  .project-body { padding: 36px 36px 38px; background: rgba(255,255,255,.15); }
   .project-body .kind { font-family: "Spline Sans Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   .project-body h3 { font-family: "Fraunces", serif; font-weight: 500; font-size: 26px; letter-spacing: -.01em; margin: 12px 0 10px; }
   .project-body p { color: var(--ink-soft); margin: 0 0 18px; font-size: 15.5px; }
@@ -305,18 +407,20 @@
 <!-- ======================= HOME VIEW ======================= -->
 <main id="view-home" class="view">
   <header class="hero" id="top">
-    <div class="planes" id="planes">
-      <div class="plane p1" data-depth="0.04"></div>
-      <div class="plane p2" data-depth="0.08"></div>
-      <div class="plane p3" data-depth="0.14"></div>
-    </div>
+    <div class="hero-aura hero-aura-1"></div>
+    <div class="hero-aura hero-aura-2"></div>
     <div class="wrap hero-inner">
-      <span class="eyebrow">Architect · Spatial &amp; XR Design — Helsinki</span>
-      <h1>I design space —<br>now for worlds you can <em>step into</em>.</h1>
-      <p class="lede">Architect with 2+ years across Riyadh and Dhaka, now studying XR design in Helsinki. I bring an architect's feel for space, light, and how people move through it into immersive, human-first experiences.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" data-nav="work">View selected work</a>
-        <a class="btn btn-ghost" data-nav="cv">Read CV</a>
+      <div class="hero-text">
+        <span class="eyebrow">Architect · Spatial &amp; XR Design — Helsinki</span>
+        <h1>I design space —<br>now for worlds you can <em>step into</em>.</h1>
+        <p class="lede">Architect with 2+ years across Riyadh and Dhaka, now studying XR design in Helsinki. I bring an architect's feel for space, light, and how people move through it into immersive, human-first experiences.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" data-nav="work">View selected work</a>
+          <a class="btn btn-ghost" data-nav="cv">Read CV</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="./latifa-photo.png" alt="Latifa Zaman Tanzim" />
       </div>
     </div>
   </header>

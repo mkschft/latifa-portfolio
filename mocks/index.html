@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Latifa portfolio mocks</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Spline+Sans+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F8F7F9;--ink:#1A1F3C;--soft:#4A5270;--line:#d9dae8;--accent:#6b64c4;--clay:#B36A5E}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:70px}
+a{color:inherit;text-decoration:none}img{display:block;width:100%}h1,h2,h3{font-family:Fraunces,serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;margin:0}
+.wrap{max-width:1136px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:20;background:rgba(248,247,249,.95);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px;gap:18px}
+.brand{font:500 18px Fraunces,serif;white-space:nowrap}.brand i{color:var(--accent)}
+.links{display:flex;gap:28px;font-size:14.5px;color:var(--soft)}.links a.on,.links a:hover,.dd:hover>a{color:var(--ink)}.links a.on{font-weight:600}
+.dd{position:relative}.menu{display:none;position:absolute;right:-120px;top:100%;padding-top:14px}.dd:hover .menu,.dd:focus-within .menu,.dd.open .menu{display:block}
+.menu>div{display:grid;grid-template-columns:repeat(3,190px);gap:26px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 20px 50px -20px rgba(26,31,60,.25)}
+.menu b{display:block;font:500 18px Fraunces,serif;color:var(--ink);margin-bottom:8px}.menu a{display:block;padding:4px 0;font-size:14px;line-height:1.4}.menu a:hover{color:var(--clay)}
+.hero{display:flex;align-items:center;gap:60px;padding:84px 0}.hero>div{flex:1}.hero img{width:clamp(170px,24vw,300px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:top;flex:none}
+.hero h1{font-size:clamp(40px,6.4vw,72px)}.hero em{color:var(--clay)}.hero p{color:var(--soft);font-size:19px;max-width:540px;margin:24px 0 0}
+.im{overflow:hidden;border-radius:16px;background:#e9e8f1;aspect-ratio:16/10}.im img{height:100%;object-fit:cover;transform:scale(1.07);transition:transform .5s}a:hover .im img{transform:scale(1.1)}
+.im.phone{background:#b6b8d6;display:flex;justify-content:center;align-items:center}.im.phone img{width:auto;height:88%;border-radius:14px;transform:none}
+.meta{color:var(--soft);font-size:14.5px}.go{display:inline-block;margin-top:16px;color:var(--clay);font-weight:600;font-size:15px}
+.head{padding:72px 0 44px}.head h1{font-size:clamp(40px,6vw,64px)}.head p{max-width:600px;color:var(--soft);font-size:19px;margin:16px 0 0}
+.row{display:grid;grid-template-columns:1fr 1.35fr;gap:52px;align-items:center;padding:36px 0;border-top:1px solid var(--line)}.row h2{font-size:34px;margin-bottom:6px}.row p{color:var(--soft);margin:14px 0 0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:70px}.col{position:relative;height:500px;border-radius:18px;overflow:hidden;color:#fff}.col img{height:100%;object-fit:cover;transform:scale(1.07)}.col:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(16,18,40,.82))}.col div{position:absolute;z-index:1;left:24px;right:24px;bottom:22px}.col h2{font-size:32px}.col span{font-size:14.5px;opacity:.9}
+.lead{display:block;margin-bottom:46px}.lead .im{aspect-ratio:21/10}.lead h2{font-size:38px;margin:20px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 26px;padding-bottom:70px}.grid h3{font-size:25px;margin:16px 0 2px}.grid.three{grid-template-columns:repeat(3,1fr);gap:32px 20px}.grid.three h3{font-size:21px}
+.sec{border-top:1px solid var(--line);padding:56px 0 10px;scroll-margin-top:66px}.sec>h2{font-size:42px}.sec>p{color:var(--soft);margin:8px 0 28px}
+.about{display:grid;grid-template-columns:1fr 320px;gap:70px;padding:80px 0}.about p{font-size:21px;line-height:1.6;color:#69708c;margin:0 0 24px}.about b{color:var(--ink);font-weight:600}.about img{border-radius:18px;aspect-ratio:4/5;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;border-block:1px solid var(--line);padding:20px 0;margin:34px 0}.facts small{display:block;color:var(--soft)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 0 70px}.shots img{border-radius:14px;border:1px solid var(--line)}
+.todo{background:#fff3cf;padding:1px 6px;border-radius:4px;color:#6b5200}
+#sw{position:fixed;z-index:50;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:#1A1F3C;border-radius:12px;padding:6px;white-space:nowrap}#sw a{color:#c9cbe2;padding:8px 14px;border-radius:8px;font-size:14px}#sw a.on{background:#fff;color:#1A1F3C;font-weight:600}
+@media(max-width:760px){.links{gap:14px;font-size:13px}.menu{position:fixed;left:14px;right:14px;top:56px}.menu>div{grid-template-columns:1fr;gap:12px;max-height:70vh;overflow:auto}.hero{flex-direction:column-reverse;align-items:flex-start;gap:28px;padding:44px 0}.row,.cols,.grid,.grid.three,.about,.shots{grid-template-columns:1fr;gap:24px}.row .im{order:-1}.col{height:300px}nav .wrap{padding:0 16px}#sw a{padding:8px 9px;font-size:12px}}
+.im img[src*="sculpt-wire"]{object-position:top;transform:none}
+</style></head><body><nav><div class="wrap" id="nav"></div></nav><main class="wrap" id="app"></main><div id="sw"></div>
+<script>
+const T={architecture:{n:'Architecture',l:'Buildings, landscape and urban work, from thesis to group projects.',im:'sports'},game:{n:'Game',l:'VR and AR worlds you can step into.',im:'vr'},visual:{n:'Visual',l:'Renders, animation, and things made by hand.',im:'render'}};
+const P=[
+['sports','architecture','Vertical Sports Complex','Thesis project · Gulshan, Dhaka','There was not enough land to build wide, so the sports complex goes up instead of out.',['sports-el']],
+['hub','architecture','Design for the Community','Studio project · New Eskaton, Dhaka','A neighbourhood’s scattered facilities, brought together in one hub.',['hub-in']],
+['highrise','architecture','Highrise in Banani','Studio project · Banani, Dhaka','Shops, food court and offices by a lake, with a cantilever after every five storeys.',[]],
+['rooftop','architecture','Tree Top Space','Rooftop landscape · Group project','An energy-saving roof garden for a city that is running out of green.',[]],
+['housing','architecture','Conserving the Symphony of Life','Housing · Vashantek, Dhaka','Homes planned around the work people there already do.',['housing-views']],
+['transport','architecture','Tangible Transport Development','Urban design · Group project · 9.32 sq km','A walkable district planned around public transport.',[]],
+['vr','game','Krishok','VR farming game','Dig, plant and look after a small farm with your own hands.',['vr2']],
+['fear','game','Fear Museum','Teaser','A dark museum where every wall is watching you.',[]],
+['ar','game','Little Bird','AR phone game','Feed, play with and pet a small bird on your own table.',[]],
+['render','visual','Interior render','Architectural visualisation','Late light in a concrete living room.',[]],
+['fork','visual','Fork Fight','3D animation','A short film about cutlery and one piece of cake.',[]],
+['sculpt-wire','visual','Sculpture','Wire, wood and relief','Form and space, worked out by hand.',['sculpt-wood','sculpt-relief','sculpt-sticks']],
+['mini','visual','Miniature models','Scale models','Architectural ideas at the size of a table.',['mini2','mini3']]
+].map(a=>({id:a[0],t:a[1],n:a[2],m:a[3],d:a[4],x:a[5]}));
+let M=new URLSearchParams(location.search).get('m')||'a';
+const by=t=>P.filter(p=>p.t===t),img=p=>`<div class="im ${p.id==='ar'?'phone':''}"><img src="img/${p.id}.jpg" alt="${p.n}"></div>`;
+const card=p=>`<a href="#p/${p.id}">${img(p)}<h3>${p.n}</h3><div class="meta">${p.m}</div></a>`;
+const row=p=>`<a class="row" href="#p/${p.id}"><div><h2>${p.n}</h2><div class="meta">${p.m}</div><p>${p.d}</p><span class="go">View project →</span></div>${img(p)}</a>`;
+const hero=`<div class="hero"><div><h1>I design space —<br>now for worlds you can <em>step into</em>.</h1><p>Architect with 2+ years across Riyadh and Dhaka, now studying XR design in Helsinki.</p></div><img src="../latifa-photo.png" alt="Latifa Zaman Tanzim"></div>`;
+const about=`<div class="about"><div><p>I’m Latifa, an <b>architect by training</b> and now an <b>XR design student</b> in <b>Helsinki, Finland</b>.</p><p>For over two years I worked as an architect in <b>Riyadh</b> and <b>Dhaka</b>, taking interiors from <b>concept and materials to site delivery</b>. I’m now studying <b>XR Design at Metropolia</b> and bringing that feel for space into <b>VR and AR</b>.</p><p>Living in <b>Bangladesh, Saudi Arabia and Finland</b> shaped how I design. I look for the details that make a place easy to understand, wherever you come from.</p><p><span class="todo">Latifa to write: one line on life outside work</span></p><p><b>Email</b> · <b>LinkedIn</b> · <b>CV</b></p></div><img src="../latifa-photo.png" alt="Latifa"></div>`;
+function nav(r){const l=(h,n)=>`<a href="#${h}" class="${r===h?'on':''}">${n}</a>`,end=l('about','About')+`<a href="../index.html#cv">CV</a>`;
+ const mid=M==='a'?`<div class="dd"><a href="#work" class="${T[r]||r==='work'?'on':''}">Work ▾</a><div class="menu"><div>${Object.keys(T).map(t=>`<section><a href="#${t}"><b>${T[t].n}</b></a>${by(t).map(p=>`<a href="#p/${p.id}">${p.n}</a>`).join('')}</section>`).join('')}</div></div></div>`:Object.keys(T).map(t=>l(t,T[t].n)).join('');
+ document.getElementById('nav').innerHTML=`<a class="brand" href="#">Latifa Zaman<i>.</i></a><div class="links">${mid}${end}</div>`;}
+const doors=`<div class="cols">${Object.keys(T).map(t=>`<a class="col" href="#${t}"><img src="img/${T[t].im}.jpg" alt=""><div><h2>${T[t].n}</h2><span>${by(t).map(p=>p.n).slice(0,3).join(', ')}</span></div></a>`).join('')}</div>`;
+function theme(t){const h=`<div class="head"><h1>${T[t].n}</h1><p>${T[t].l}</p></div>`,[f,...o]=by(t);
+ return h+(M==='a'?by(t).map(row).join(''):`<a class="lead" href="#p/${f.id}">${img(f)}<h2>${f.n}</h2><div class="meta">${f.m}</div></a><div class="grid">${o.map(card).join('')}</div>`);}
+function home(){if(M==='a')return hero+['sports','vr','fear','render'].map(i=>row(P.find(p=>p.id===i))).join('');if(M==='b')return hero+doors;
+ return hero+Object.keys(T).map(t=>`<section class="sec" id="s-${t}"><h2>${T[t].n}</h2><p>${T[t].l}</p><div class="grid three">${by(t).map(card).join('')}</div></section>`).join('');}
+function proj(id){const p=P.find(x=>x.id===id),l=by(p.t),n=l[(l.indexOf(p)+1)%l.length];return `<div class="head"><a class="meta" href="#${p.t}">← ${T[p.t].n}</a><h1 style="margin-top:12px">${p.n}</h1><p>${p.d}</p></div>${img(p)}<div class="facts"><div><small>Type</small>${p.m}</div><div><small>Role</small><span class="todo">Latifa to confirm</span></div><div><small>Tools</small><span class="todo">Latifa to confirm</span></div></div><div class="shots">${p.x.map(i=>`<img src="img/${i}.jpg" alt="">`).join('')}</div><a class="go" style="margin:0 0 60px" href="#p/${n.id}">Next: ${n.n} →</a>`;}
+function go(){const r=location.hash.slice(1),a=document.getElementById('app');nav(r);let s=0;
+ if(r.startsWith('p/'))a.innerHTML=proj(r.slice(2));else if(r==='about')a.innerHTML=about;else if(r==='work')a.innerHTML=`<div class="head"><h1>Work</h1></div>${doors}`;else if(T[r]&&M!=='c')a.innerHTML=theme(r);else{a.innerHTML=home();s=T[r]?r:0}
+ scrollTo(0,0);if(s)document.getElementById('s-'+s).scrollIntoView();
+ document.getElementById('sw').innerHTML=[['a','1. Work menu'],['b','2. Themes in menu'],['c','3. One long page']].map(m=>`<a href="?m=${m[0]}" class="${M===m[0]?'on':''}">${m[1]}</a>`).join('');}
+addEventListener('hashchange',go);go();
+</script></body></html>
